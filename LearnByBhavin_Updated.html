@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnByBhavin — learn programming with simple explanations, practical code examples and chapter-wise lessons." />
+  <title>LearnByBhavin | Learn Programming with Simple Examples</title>
+  <style>
+    :root {
+      --navy: #101a35;
+      --blue: #4263eb;
+      --blue-dark: #3150d5;
+      --sky: #eaf0ff;
+      --ink: #17213b;
+      --muted: #68738b;
+      --line: #e8ecf4;
+      --surface: #ffffff;
+      --page: #f7f9fd;
+      --green: #16a477;
+      --shadow: 0 18px 55px rgba(26, 43, 91, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      color: var(--ink); background: var(--page); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--navy); color: #dce5ff; font-size: 13px; text-align: center; padding: 8px 12px; }
+    header { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.7px; font-size: 21px; }
+    .brand-mark { width: 39px; height: 39px; border-radius: 13px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, #5277ff, #263fc1); box-shadow: 0 7px 18px #4263eb44; font-size: 16px; }
+    .brand span:last-child { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #536078; font-size: 14px; font-weight: 650; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer; font-weight: 750; transition: .2s ease; }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 8px 20px #4263eb35; }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-light { background: #eef2ff; color: var(--blue); }
+    .btn-light:hover { background: #e1e8ff; }
+    .menu-btn { display: none; background: transparent; border: 0; font-size: 25px; color: var(--ink); cursor: pointer; }
+    .hero { padding: 76px 0 70px; overflow: hidden; background: radial-gradient(circle at 85% 18%, #dce5ff 0, transparent 29%), linear-gradient(180deg, #fff 0%, #f7f9fd 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); background: #edf1ff; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .4px; }
+    .eyebrow i { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+    h1 { font-size: clamp(42px, 5.2vw, 65px); letter-spacing: -2.7px; line-height: 1.08; margin: 20px 0 18px; color: var(--navy); }
+    h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 560px; color: var(--muted); font-size: 17px; margin: 0 0 27px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { margin-top: 25px; display: flex; align-items: center; gap: 12px; color: #68738b; font-size: 13px; }
+    .avatars { display: flex; }
+    .avatar { width: 29px; height: 29px; margin-right: -8px; border: 2px solid white; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 10px; font-weight: 800; background: #7288df; }
+    .avatar:nth-child(2) { background: #e59a65; }.avatar:nth-child(3) { background: #40a88b; }.avatar:nth-child(4) { background: #9b79d5; }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .art-glow { position: absolute; width: 340px; height: 340px; background: #dfe7ff; border-radius: 50%; filter: blur(1px); }
+    .learning-card { position: relative; width: min(100%, 420px); background: white; border: 1px solid #edf0f7; border-radius: 25px; padding: 25px; box-shadow: var(--shadow); transform: rotate(2deg); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: #7b8599; font-size: 12px; font-weight: 700; }
+    .progress-pill { background: #e9fbf4; color: #13835f; padding: 6px 10px; border-radius: 30px; }
+    .code-window { margin: 22px 0 17px; background: #111b35; border-radius: 16px; padding: 18px 20px; color: #d8e3ff; font: 13px/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .code-dots { display: flex; gap: 5px; margin-bottom: 13px; }.code-dots i { width: 7px; height: 7px; border-radius: 50%; background: #ff7777; }.code-dots i:nth-child(2) { background: #ffc35d; }.code-dots i:nth-child(3) { background: #4acb94; }
+    .code-blue { color: #8eacff; }.code-green { color: #7ce0b5; }.code-yellow { color: #ffd47c; }
+    .lesson-row { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .lesson-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: #fff1df; font-size: 21px; }
+    .lesson-row strong { display: block; font-size: 14px; }.lesson-row small { color: var(--muted); }
+    .floating { position: absolute; background: white; box-shadow: var(--shadow); border: 1px solid #edf0f7; border-radius: 14px; padding: 12px 15px; font-size: 12px; font-weight: 750; }
+    .float-one { left: -8px; top: 50px; }.float-two { right: -10px; bottom: 38px; }
+    .float-icon { color: var(--green); font-size: 18px; margin-right: 5px; }
+    .stats { background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 23px 0; text-align: center; }
+    .stat strong { display: block; color: var(--navy); font-size: 21px; }.stat span { color: var(--muted); font-size: 12px; }
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 34px; }
+    .section-kicker { color: var(--blue); font-size: 12px; font-weight: 850; text-transform: uppercase; letter-spacing: 1.3px; }
+    h2 { color: var(--navy); font-size: clamp(29px, 3.4vw, 39px); letter-spacing: -1.2px; line-height: 1.2; margin: 9px 0 10px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .course-tools { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter { border: 1px solid var(--line); background: white; color: #657087; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 750; cursor: pointer; }
+    .filter.active, .filter:hover { color: white; border-color: var(--blue); background: var(--blue); }
+    .search { width: 230px; border: 1px solid var(--line); background: white; border-radius: 11px; padding: 10px 13px; outline: none; color: var(--ink); }
+    .search:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #4263eb18; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .course { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: .22s ease; }
+    .course:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .course-banner { height: 145px; display: grid; place-items: center; font-size: 49px; position: relative; }
+    .html-bg { background: linear-gradient(135deg, #fff0e8, #ffdac8); }.css-bg { background: linear-gradient(135deg, #e8efff, #cddaff); }.js-bg { background: linear-gradient(135deg, #fff8d9, #ffeb9c); }
+    .sql-bg { background: linear-gradient(135deg, #e4f7f3, #bce9df); }.csharp-bg { background: linear-gradient(135deg, #f1eaff, #d9c8ff); }.net-bg { background: linear-gradient(135deg, #e5f2ff, #c7e3ff); }
+    .level { position: absolute; right: 13px; top: 13px; background: #ffffffd9; border-radius: 30px; padding: 5px 9px; font-size: 10px; font-weight: 800; color: #56617a; }
+    .course-body { padding: 18px; }.course-meta { display: flex; justify-content: space-between; color: #8791a4; font-size: 11px; font-weight: 700; }
+    .course h3 { margin: 10px 0 6px; color: var(--navy); font-size: 18px; }.course p { color: var(--muted); font-size: 13px; margin: 0 0 17px; min-height: 42px; }
+    .course-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; }
+    .course-bottom span { font-size: 12px; color: var(--muted); }.course-bottom a { color: var(--blue); font-size: 12px; font-weight: 850; }
+    .no-results { display: none; text-align: center; color: var(--muted); padding: 30px; grid-column: 1/-1; }
+    .why { background: white; }
+    .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 65px; }
+    .why-panel { background: linear-gradient(145deg, #17264d, #263f85); border-radius: 24px; color: white; padding: 34px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; }
+    .why-panel h3 { font-size: 28px; line-height: 1.2; margin: 0; max-width: 300px; }.why-panel p { color: #c6d3fa; font-size: 14px; max-width: 340px; }
+    .big-mark { font-size: 44px; font-weight: 900; color: #9fb5ff; letter-spacing: -3px; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; }
+    .benefit { display: flex; gap: 12px; }.benefit-icon { flex: 0 0 39px; height: 39px; display: grid; place-items: center; background: #edf1ff; border-radius: 12px; font-size: 18px; }
+    .benefit h3 { margin: 0 0 4px; font-size: 15px; color: var(--navy); }.benefit p { margin: 0; color: var(--muted); font-size: 12px; }
+    .cta { padding: 0 0 76px; }
+    .cta-box { background: linear-gradient(110deg, #3e5fe5, #273fae); color: white; padding: 42px; border-radius: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .cta-box h2 { color: white; margin: 0 0 7px; }.cta-box p { color: #dbe3ff; margin: 0; font-size: 14px; }.cta-box .btn { background: white; color: #3150d5; white-space: nowrap; }
+    footer { background: #101a35; color: #c7d0e8; padding: 36px 0 22px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 25px; align-items: center; }.footer-brand { color: white; font-weight: 850; font-size: 19px; }.footer-brand span { color: #8da6ff; }
+    footer p { color: #9eabc9; font-size: 12px; margin: 5px 0 0; }.footer-links { display: flex; gap: 20px; font-size: 12px; }.footer-links a:hover { color: white; }
+    .copyright { border-top: 1px solid #293653; margin-top: 25px; padding-top: 17px; text-align: center; font-size: 11px; color: #8290b0; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 16px; }.hero-grid { gap: 25px; }.course-grid { grid-template-columns: repeat(2, 1fr); }.why-grid { gap: 30px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, 540px); }.nav { min-height: 67px; }.menu-btn { display: block; }.nav-actions { display: none; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 67px; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }.hero { padding: 54px 0 48px; }.hero-grid { grid-template-columns: 1fr; }.hero-art { min-height: 330px; margin-top: 5px; }.art-glow { width: 280px; height: 280px; }
+      .learning-card { max-width: 370px; padding: 19px; }.float-one { left: 0; top: 20px; }.float-two { right: 0; bottom: 15px; }
+      .stats-grid { padding: 18px 0; }.stat strong { font-size: 18px; }.stat span { font-size: 10px; }
+      section { padding: 58px 0; }.course-tools { align-items: stretch; flex-direction: column; }.search { width: 100%; }.course-grid { grid-template-columns: 1fr; }.course-banner { height: 130px; }
+      .why-grid { grid-template-columns: 1fr; }.benefits { gap: 18px; }.cta { padding-bottom: 55px; }.cta-box { padding: 28px 23px; flex-direction: column; align-items: flex-start; }
+      .footer-row { align-items: flex-start; flex-direction: column; }.footer-links { flex-wrap: wrap; }
+    }
+    @media (max-width: 390px) { h1 { font-size: 39px; }.benefits { grid-template-columns: 1fr; }.hero-copy { font-size: 15px; } }
+
+    .popular-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .popular-item { background:#fff; border:1px solid var(--line); border-radius:15px; padding:17px; display:flex; align-items:center; gap:12px; transition:.2s; }
+    .popular-item:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .popular-icon { width:43px; height:43px; border-radius:13px; display:grid; place-items:center; background:#edf1ff; font-size:21px; }
+    .popular-item strong { display:block; color:var(--navy); font-size:14px; }.popular-item small { color:var(--muted); font-size:11px; }
+    .about { background:#fff; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:45px; align-items:center; }
+    .about-card { background:linear-gradient(145deg,#17264d,#3150a5); color:#fff; border-radius:23px; padding:30px; min-height:270px; display:flex; flex-direction:column; justify-content:space-between; }
+    .about-monogram { width:72px; height:72px; display:grid; place-items:center; border-radius:22px; background:#ffffff20; color:#fff; font-size:25px; font-weight:900; }
+    .about-card h3 { margin:25px 0 5px; font-size:24px; }.about-card p { margin:0; color:#d5defb; font-size:13px; }
+    .skill-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }.skill-list span { background:#edf1ff; color:#3150d5; padding:8px 12px; border-radius:30px; font-size:12px; font-weight:750; }
+    .about-copy { color:var(--muted); font-size:14px; }
+    .roadmap { background:#f7f9fd; }
+    .roadmap-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .roadmap-step { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .roadmap-step b { color:var(--blue); font-size:12px; }.roadmap-step h3 { margin:8px 0 5px; font-size:16px; color:var(--navy); }.roadmap-step p { margin:0; color:var(--muted); font-size:12px; }
+    .tutorial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .tutorial { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .tutorial small { color:var(--blue); font-size:11px; font-weight:800; text-transform:uppercase; }.tutorial h3 { margin:9px 0 6px; font-size:16px; color:var(--navy); }.tutorial p { margin:0; color:var(--muted); font-size:13px; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:25px; }
+    .contact-card { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:15px; padding:18px; }
+    .contact-card .popular-icon { flex-shrink:0; }.contact-card small { display:block; color:var(--muted); font-size:11px; }.contact-card a { color:var(--blue); font-weight:750; overflow-wrap:anywhere; }
+    @media (max-width:850px) { .popular-strip,.roadmap-grid { grid-template-columns:repeat(2,1fr); }.about-grid { gap:25px; } }
+    @media (max-width:680px) { .popular-strip,.roadmap-grid,.tutorial-grid,.contact-grid,.about-grid { grid-template-columns:1fr; }.about-card { min-height:220px; } }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">✨ Simple lessons. Practical learning. A better you.</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="LearnByBhavin home"><span class="brand-mark">LB</span><span>LearnBy<span>Bhavin</span></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#popular">Popular Courses</a><a href="#courses">All Courses</a><a href="#about">About</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-light" href="#courses">Explore Courses</a></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> YOUR LEARNING JOURNEY STARTS HERE</div>
+          <h1>Learn Programming<br /><em>with Simple Examples.</em></h1>
+          <p class="hero-copy">Welcome to LearnByBhavin — learn programming in simple English with clear explanations, chapter-wise lessons, practical code examples and output.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#courses">Explore Courses <span>→</span></a><a class="btn btn-light" href="#about">About Bhavin</a></div>
+          <div class="hero-note"><div class="avatars"><span class="avatar">C#</span><span class="avatar">JS</span><span class="avatar">SQL</span><span class="avatar">+</span></div><span>Learn at your own pace, one topic at a time.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a coding lesson">
+          <div class="art-glow"></div>
+          <div class="floating float-one"><span class="float-icon">✓</span> Learn step by step</div>
+          <div class="learning-card">
+            <div class="card-top"><span>YOUR FIRST LESSON</span><span class="progress-pill">Beginner friendly</span></div>
+            <div class="code-window"><div class="code-dots"><i></i><i></i><i></i></div><div><span class="code-blue">console</span>.log(<span class="code-green">"Hello, learner!"</span>);</div><div><span class="code-blue">let</span> goal = <span class="code-yellow">"Keep learning"</span>;</div><div><span class="code-blue">if</span> (goal) {</div><div>&nbsp;&nbsp;learn(); <span class="code-green">// grow every day</span></div><div>}</div></div>
+            <div class="lesson-row"><div class="lesson-icon">💡</div><div><strong>Small steps make big progress</strong><small>Learn • Practise • Improve</small></div></div>
+          </div>
+          <div class="floating float-two">🚀 &nbsp; Keep growing every day</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats"><div class="container stats-grid">
+      <div class="stat"><strong>Step by step</strong><span>Easy-to-follow lessons</span></div>
+      <div class="stat"><strong>Learn by doing</strong><span>Practical examples</span></div>
+      <div class="stat"><strong>Your own pace</strong><span>Learn anytime</span></div>
+    </div></div>
+
+
+    <section id="popular">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Start here</div><h2>Popular Courses</h2><p>Choose a starting point and learn one topic at a time.</p></div>
+        <div class="popular-strip">
+          <a class="popular-item" href="#courses"><span class="popular-icon">💻</span><span><strong>C# Programming</strong><small>Learn programming</small></span></a>
+          <a class="popular-item" href="#courses"><span class="popular-icon">🌐</span><span><strong>ASP.NET Core</strong><small>Build web apps</small></span></a>
+          <a class="popular-item" href="#courses"><span class="popular-icon">🗄️</span><span><strong>SQL Server</strong><small>Work with data</small></span></a>
+          <a class="popular-item" href="#courses"><span class="popular-icon">🧱</span><span><strong>HTML & CSS</strong><small>Create web pages</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Explore and learn</div><h2>All Courses</h2><p>Every course is planned chapter by chapter with a definition, simple explanation, code example and output.</p></div>
+        <div class="course-tools">
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="all">All Topics</button><button class="filter" data-filter="web">Web Development</button><button class="filter" data-filter="programming">Programming</button><button class="filter" data-filter="database">Database</button>
+          </div>
+          <input class="search" id="courseSearch" type="search" placeholder="Search a course..." aria-label="Search courses" />
+        </div>
+        <div class="course-grid" id="courseGrid">
+          <article class="course" data-category="web" data-search="html web structure beginner">
+            <div class="course-banner html-bg"><span class="level">BEGINNER</span>🧱</div>
+            <div class="course-body"><div class="course-meta"><span>WEB DEVELOPMENT</span><span>01</span></div><h3>HTML Fundamentals</h3><p>Learn how to create the structure of a website using HTML.</p><div class="course-bottom"><span>📘 Basics to practice</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="web" data-search="css design styling responsive">
+            <div class="course-banner css-bg"><span class="level">BEGINNER</span>🎨</div>
+            <div class="course-body"><div class="course-meta"><span>WEB DEVELOPMENT</span><span>02</span></div><h3>CSS Fundamentals</h3><p>Make web pages beautiful with colours, layouts and responsive design.</p><div class="course-bottom"><span>🎯 Design practice</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="web" data-search="javascript js logic interactive">
+            <div class="course-banner js-bg"><span class="level">BEGINNER</span>⚡</div>
+            <div class="course-body"><div class="course-meta"><span>WEB DEVELOPMENT</span><span>03</span></div><h3>JavaScript Basics</h3><p>Add logic and interaction to your websites with JavaScript.</p><div class="course-bottom"><span>💻 Coding practice</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="database" data-search="sql database query sql server">
+            <div class="course-banner sql-bg"><span class="level">BEGINNER</span>🗄️</div>
+            <div class="course-body"><div class="course-meta"><span>DATABASE</span><span>04</span></div><h3>SQL Fundamentals</h3><p>Understand tables, queries and the basics of working with data.</p><div class="course-bottom"><span>📊 Query examples</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="programming" data-search="c programming basics language">
+            <div class="course-banner csharp-bg"><span class="level">BEGINNER</span>🔤</div>
+            <div class="course-body"><div class="course-meta"><span>PROGRAMMING</span><span>05</span></div><h3>C Programming</h3><p>Start learning programming basics, variables, conditions and loops.</p><div class="course-bottom"><span>⌨️ Practical code</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="programming" data-search="c sharp c# programming oop">
+            <div class="course-banner csharp-bg"><span class="level">BEGINNER</span>💜</div>
+            <div class="course-body"><div class="course-meta"><span>PROGRAMMING</span><span>06</span></div><h3>C# Programming</h3><p>Build a strong programming foundation with simple C# examples.</p><div class="course-bottom"><span>🛠️ Project learning</span><a href="#contact" class="learn-link">Start learning →</a></div></div>
+          </article>
+
+          <article class="course" data-category="programming" data-search="dotnet .net framework development">
+            <div class="course-banner net-bg"><span class="level">BEGINNER</span>🚀</div>
+            <div class="course-body"><div class="course-meta"><span>PROGRAMMING</span><span>07</span></div><h3>.NET Fundamentals</h3><p>Understand the .NET platform and its main building blocks.</p><div class="course-bottom"><span>🛠️ Core concepts</span><a href="#roadmap" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <article class="course" data-category="programming" data-search="asp.net core mvc web api">
+            <div class="course-banner net-bg"><span class="level">BEGINNER</span>🌐</div>
+            <div class="course-body"><div class="course-meta"><span>WEB DEVELOPMENT</span><span>08</span></div><h3>ASP.NET Core</h3><p>Learn MVC, routing, Web API and web application basics.</p><div class="course-bottom"><span>💻 Web projects</span><a href="#roadmap" class="learn-link">Start learning →</a></div></div>
+          </article>
+          <div class="no-results" id="noResults">No courses found. Try another search.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <div class="about-monogram">BB</div>
+          <div><h3>Bhavin Khambhayata</h3><p>Professional .NET Developer</p></div>
+        </div>
+        <div>
+          <div class="section-kicker">About Bhavin</div>
+          <h2>Learn from practical development knowledge.</h2>
+          <p class="about-copy">I am a .NET Developer who enjoys learning and working with software development technologies. LearnByBhavin is created to share programming knowledge through simple explanations and practical examples, so learners can understand concepts step by step.</p>
+          <div class="skill-list"><span>C</span><span>C#</span><span>.NET</span><span>ASP.NET Core</span><span>SQL Server</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Your learning path</div><h2>Learning Roadmap</h2><p>Follow these steps to build your programming knowledge from the basics.</p></div>
+        <div class="roadmap-grid">
+          <div class="roadmap-step"><b>STEP 01</b><h3>Start with Basics</h3><p>Learn C, HTML and CSS fundamentals.</p></div>
+          <div class="roadmap-step"><b>STEP 02</b><h3>Build Programming Logic</h3><p>Practise variables, conditions, loops and functions with C# and JavaScript.</p></div>
+          <div class="roadmap-step"><b>STEP 03</b><h3>Learn Database</h3><p>Understand SQL Server, tables and queries.</p></div>
+          <div class="roadmap-step"><b>STEP 04</b><h3>Build Web Applications</h3><p>Learn .NET and ASP.NET Core step by step.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutorials">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Keep practising</div><h2>Latest Tutorials</h2><p>Short, beginner-friendly topics to help you keep learning.</p></div>
+        <div class="tutorial-grid">
+          <article class="tutorial"><small>C# · Basics</small><h3>What is a Variable in C#?</h3><p>Understand variables with a simple definition and code example.</p></article>
+          <article class="tutorial"><small>SQL Server · Basics</small><h3>What is a SQL Table?</h3><p>Learn how data is stored in rows and columns.</p></article>
+          <article class="tutorial"><small>HTML · Basics</small><h3>Your First HTML Page</h3><p>Create a simple web page using basic HTML tags.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="container why-grid">
+        <div class="why-panel"><div class="big-mark">LB.</div><div><h3>Learning should feel simple, not difficult.</h3><p>Clear explanations and practice can turn a difficult topic into something you can understand.</p></div></div>
+        <div><div class="section-kicker">Why LearnByBhavin?</div><h2>A better way to learn, one step at a time.</h2><p style="color:var(--muted);font-size:14px;margin:0 0 25px">Our goal is to make learning easy to understand and useful in real life.</p>
+          <div class="benefits">
+            <div class="benefit"><div class="benefit-icon">📖</div><div><h3>Simple explanations</h3><p>Topics explained in clear, easy language.</p></div></div>
+            <div class="benefit"><div class="benefit-icon">💻</div><div><h3>Practical examples</h3><p>Learn concepts with examples you can try.</p></div></div>
+            <div class="benefit"><div class="benefit-icon">🧩</div><div><h3>Learn step by step</h3><p>Build your knowledge from the basics.</p></div></div>
+            <div class="benefit"><div class="benefit-icon">🎯</div><div><h3>Practice your skills</h3><p>Use what you learn and improve over time.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact"><div class="container">
+      <div class="cta-box"><div><h2>Ready to start learning?</h2><p>Choose a topic, take the first step and keep moving forward.</p></div><a class="btn" href="#courses">Explore Topics&nbsp; →</a></div>
+      <div class="section-head" style="margin-top:48px;margin-bottom:15px"><div class="section-kicker">Get in touch</div><h2>Contact Bhavin</h2><p>Have a question or suggestion? Feel free to contact me.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><span class="popular-icon">✉️</span><div><small>Email</small><a href="mailto:khambhayatabhavin@gmail.com">khambhayatabhavin@gmail.com</a></div></div>
+        <div class="contact-card"><span class="popular-icon">📞</span><div><small>Phone</small><a href="tel:9328712931">9328712931</a></div></div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container"><div class="footer-row"><div><div class="footer-brand">LearnBy<span>Bhavin</span></div><p>Learn Programming with Simple Examples.</p></div><div class="footer-links"><a href="#home">Home</a><a href="#courses">Courses</a><a href="#about">About Bhavin</a><a href="#roadmap">Roadmap</a><a href="#tutorials">Tutorials</a><a href="#contact">Contact</a></div></div><div class="copyright">© <span id="year"></span> LearnByBhavin. Made for curious learners.</div></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    let activeFilter = 'all';
+    const cards = [...document.querySelectorAll('.course')];
+    const searchInput = document.getElementById('courseSearch');
+    const noResults = document.getElementById('noResults');
+
+    function filterCourses() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const searchMatch = card.dataset.search.includes(query) || card.innerText.toLowerCase().includes(query);
+        const show = categoryMatch && searchMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      noResults.style.display = visibleCount ? 'none' : 'block';
+    }
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('.filter.active').classList.remove('active');
+        button.classList.add('active');
+        activeFilter = button.dataset.filter;
+        filterCourses();
+      });
+    });
+    searchInput.addEventListener('input', filterCourses);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
